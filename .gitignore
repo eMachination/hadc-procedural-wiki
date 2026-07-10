@@ -48,8 +48,14 @@ temp/
 *.orig
 
 # Claude/local agent workspace state
+node_modules/
 .claude/
 .agents/
+.patch-backups/
+coverage/
+dist/
+build/
+.env
 
 # Patch application / scratch artifacts
 .patch-backups/
