@@ -1,0 +1,180 @@
+/* HADC Procedural Wiki — wiki paper + procedural playback patch */
+:root {
+  --bg: #f8f9fa;
+  --panel: #ffffff;
+  --text: #202122;
+  --muted: #54595d;
+  --border: #a2a9b1;
+  --link: #36c;
+  --active: #f3c969;
+  --gate: #fff3cd;
+  --rail: 232px;
+  --content: 920px;
+  --gap: 24px;
+  --topbar-height: 132px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[data-color="sepia"] { --bg: #f7f1e3; --panel: #fffaf0; --text: #2d2418; --muted: #6a5a44; }
+html[data-color="dark"] { --bg: #111827; --panel: #1f2937; --text: #f9fafb; --muted: #cbd5e1; --border: #475569; --link: #93c5fd; --gate: #3a2f12; }
+html[data-width="wide"] { --content: 1120px; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--topbar-height) + 18px); }
+body { margin: 0; color: var(--text); background: var(--bg); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 8px rgba(0,0,0,.08);
+}
+.site-topbar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 24px;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; letter-spacing: .03em; white-space: nowrap; }
+.brand span { color: var(--muted); font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.playback-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: end; }
+button, .button-link { border: 1px solid var(--border); border-radius: 3px; padding: 6px 10px; background: var(--panel); color: var(--text); cursor: pointer; font: inherit; }
+button:hover, .button-link:hover { background: color-mix(in srgb, var(--panel) 85%, var(--border)); text-decoration: none; }
+button[aria-pressed="true"] { outline: 2px solid var(--link); }
+.session-status {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 24px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  font-size: .86rem;
+}
+.session-status span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gate-surface {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 24px;
+  background: var(--gate);
+  color: var(--text);
+  border-top: 1px solid color-mix(in srgb, var(--active) 70%, var(--border));
+}
+.gate-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.gate-surface[hidden] { display: none; }
+
+.wiki-shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, var(--content)) var(--rail);
+  gap: var(--gap);
+  align-items: start;
+  max-width: calc(var(--rail) * 2 + var(--content) + var(--gap) * 2 + 48px);
+  margin: 0 auto;
+  padding: 24px;
+}
+.left-rail, .right-rail {
+  position: sticky;
+  top: calc(var(--topbar-height) + 18px);
+  align-self: start;
+  max-height: calc(100vh - var(--topbar-height) - 28px);
+  overflow: auto;
+  font-size: .88rem;
+  z-index: 2;
+}
+.rail-panel { border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); background: color-mix(in srgb, var(--panel) 90%, transparent); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+.rail-panel h2, .rail-panel h3 { margin: 0 0 8px; font-size: .9rem; }
+.rail-panel nav, .wiki-page-list { display: grid; gap: 6px; }
+.wiki-page-list { grid-template-columns: 1fr 1fr; }
+.rail-panel label { display: block; margin: 6px 0; }
+.receipts-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.receipts-list li { display: grid; gap: 2px; padding-bottom: 5px; border-bottom: 1px solid color-mix(in srgb, var(--border) 35%, transparent); }
+.receipts-list span { color: var(--muted); font-size: .78rem; }
+
+.wiki-main { min-width: 0; }
+.article-tabs { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.article-tabs nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.article-tabs a, .article-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 8px 10px; }
+.article-tabs button[aria-pressed="true"] { border-bottom-color: var(--link); outline: 0; }
+.wiki-article, .procedure-view { background: var(--panel); border: 1px solid color-mix(in srgb, var(--border) 38%, transparent); border-radius: 6px; padding: 28px 34px; box-shadow: 0 8px 28px rgba(0,0,0,.04); }
+.wiki-article { font-size: 1rem; }
+.wiki-article h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; font-weight: 500; border-bottom: 1px solid var(--border); padding-bottom: 6px; line-height: 1.2; }
+.wiki-article h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); padding-bottom: 4px; margin-top: 30px; }
+.wiki-article p, .wiki-article li { line-height: 1.68; }
+.wiki-article > p, .wiki-article > ul, .wiki-article > ol, .wiki-article > table, .wiki-article > pre { max-width: 82ch; }
+.lead { font-size: 1.08rem; color: var(--text); }
+.anchor { color: var(--muted); font-size: .75em; }
+.wiki-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .93rem; table-layout: fixed; }
+.wiki-table th, .wiki-table td { border: 1px solid var(--border); padding: 7px 8px; vertical-align: top; overflow-wrap: anywhere; }
+.wiki-table th { background: color-mix(in srgb, var(--border) 18%, transparent); }
+pre { overflow: auto; border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); border-radius: 6px; padding: 12px; background: color-mix(in srgb, var(--bg) 70%, var(--panel)); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+html[data-view="wiki"] .procedure-view { display: none; }
+html[data-view="procedure"] .wiki-article { display: none; }
+.procedure-view > h1 { margin-top: 0; font-size: 1.45rem; }
+.alignment-board { display: grid; gap: 16px; }
+.alignment-group { border: 1px solid color-mix(in srgb, var(--border) 58%, transparent); border-radius: 8px; padding: 14px; background: color-mix(in srgb, var(--panel) 92%, var(--bg)); }
+.alignment-group-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-bottom: 10px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.alignment-group h2 { margin: 0; font-size: 1.15rem; }
+.local-id { margin: 2px 0 0; color: var(--muted); font-size: .72rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.aligned-doc-stack { display: grid; gap: 6px; }
+.aligned-doc-card { display: grid; grid-template-columns: 68px minmax(120px, 178px) minmax(0, 1fr) minmax(70px, auto); gap: 8px; align-items: center; border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); border-radius: 5px; padding: 8px 10px; background: color-mix(in srgb, var(--panel) 96%, var(--bg)); color: var(--text); }
+.aligned-doc-card:hover { text-decoration: none; background: color-mix(in srgb, var(--panel) 88%, var(--link)); }
+.doc-type { font-weight: 800; }
+.doc-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; }
+.doc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-state { color: var(--muted); font-size: .78rem; text-align: right; }
+
+.article-integrated-playback { margin-top: 42px; padding-top: 12px; }
+.article-procedure-flow { display: grid; gap: 14px; max-width: 100%; }
+.article-procedure-group { border-left: 4px solid color-mix(in srgb, var(--link) 28%, transparent); padding: 10px 0 10px 14px; }
+.article-procedure-group h2 { margin-top: 0; }
+.article-procedure-list { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.article-procedure-step { display: grid; grid-template-columns: minmax(150px, 210px) 64px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--border) 42%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--panel) 96%, var(--bg)); }
+.article-procedure-step span { color: var(--muted); font-weight: 700; }
+.article-procedure-step em { font-style: normal; }
+.is-human-gate-step { background: color-mix(in srgb, var(--gate) 70%, var(--panel)); }
+
+.supporting-concept-notes { margin-top: 18px; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--border) 60%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--panel) 88%, var(--bg)); }
+.supporting-concept-header p { margin: 0; color: var(--muted); }
+.supporting-concept-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.supporting-concept-item { display: flex; gap: 8px; align-items: baseline; }
+.supporting-concept-item strong { color: var(--muted); }
+
+.is-active-procedure { outline: 3px solid var(--active) !important; box-shadow: 0 0 0 7px color-mix(in srgb, var(--active) 28%, transparent); scroll-margin-top: calc(var(--topbar-height) + 24px); }
+.article-procedure-step.is-active-procedure { background: color-mix(in srgb, var(--active) 22%, var(--panel)); }
+
+.footer { max-width: calc(var(--rail) * 2 + var(--content) + var(--gap) * 2 + 48px); margin: 0 auto; padding: 24px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 1220px) {
+  .wiki-shell { grid-template-columns: minmax(0, 1fr); }
+  .left-rail, .right-rail { position: static; max-height: none; }
+  .right-rail { order: 3; }
+  .session-status { grid-template-columns: 1fr 1fr; }
+  .site-topbar-inner { grid-template-columns: 1fr; }
+  .playback-controls { justify-content: start; }
+}
+@media (max-width: 720px) {
+  .session-status { grid-template-columns: 1fr; }
+  .wiki-shell { padding: 12px; }
+  .wiki-article, .procedure-view { padding: 16px; }
+  .aligned-doc-card, .article-procedure-step { grid-template-columns: 1fr; }
+  .doc-state { text-align: left; }
+  .brand { display: grid; gap: 2px; }
+  .gate-surface { align-items: stretch; flex-direction: column; }
+}
+
+/* Patch 002 readability helpers */
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.concept-card { border: 1px solid color-mix(in srgb, var(--border) 48%, transparent); border-radius: 6px; padding: 12px; background: color-mix(in srgb, var(--panel) 96%, var(--bg)); }
+.procedure-view { overflow: visible; }
+.right-rail { min-width: 0; }
+.wiki-main { overflow-wrap: anywhere; }

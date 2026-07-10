@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-view="wiki" data-width="standard" data-color="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Mark Address (CMA) — HADC Procedural Wiki</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand" href="./hadc-standard.html"><strong>HADC Procedural Wiki</strong><span>Common Mark Address (CMA)</span></a>
+      <div class="playback-controls" aria-label="Playback controls">
+        <button data-action="play">Play</button>
+        <button data-action="pause">Pause</button>
+        <button data-action="step">Step</button>
+        <button data-action="reset">Reset</button>
+        <button data-action="export">ACP export</button>
+      </div>
+    </div>
+    <div class="session-status">
+      <span><strong>State:</strong> <span data-current-state>READY</span></span>
+      <span><strong>Active section:</strong> <span data-active-id>None</span></span>
+      <span><strong>Title:</strong> <span data-active-title>None</span></span>
+      <span><strong>Type:</strong> <span data-active-type>None</span></span>
+      <span><strong>Next:</strong> <span data-next-action>Ready</span></span>
+    </div>
+    <div class="gate-surface" data-gate-surface hidden>
+      <strong>Human gate: <span data-gate-id>None</span></strong>
+      <div class="gate-buttons" data-gate-buttons>
+        <button data-gate-outcome="PASS">PASS</button>
+        <button data-gate-outcome="FAIL">FAIL</button>
+        <button data-gate-outcome="BLOCKED">BLOCKED</button>
+        <button data-gate-outcome="DEFERRED">DEFERRED</button>
+        <button data-gate-outcome="CONDITIONAL_PASS">CONDITIONAL PASS</button>
+        <button data-gate-outcome="NEEDS_CLARIFICATION">NEEDS CLARIFICATION</button>
+      </div>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside class="left-rail" aria-label="Contents">
+      <section class="rail-panel"><h2>Contents</h2><nav><a href="#definition" style="padding-left:0px">Common Mark Address (CMA)</a><a href="#addressability-no-execution" style="padding-left:8px">Addressability with no execution semantics</a><a href="#related-links" style="padding-left:8px">Related links</a><a href="#backlinks" style="padding-left:8px">Backlinks</a></nav></section>
+      <section class="rail-panel"><h2>Document views</h2><button data-view-button="wiki" aria-pressed="true">Wiki view</button> <button data-view-button="procedure" aria-pressed="false">Procedure view</button></section>
+    </aside>
+    <main class="wiki-main" id="top">
+      <div class="article-tabs"><nav><button data-view-button="wiki" aria-pressed="true">Read</button><button data-view-button="procedure" aria-pressed="false">Procedure</button></nav><nav><a href="../index.html">Home</a><a href="./hadc-standard.html">Standard</a><a href="./website-test-case.html">Test case</a></nav></div>
+      <article class="wiki-article" data-page-slug="cam-commonmarkxl">
+<h1 id="definition" data-procedure-section="CAM-/-COMMONMARKXL-001" data-section-title="Common Mark Address (CMA)">Common Mark Address (CMA) <a class="anchor" href="#definition" aria-label="Permalink">§</a></h1>
+<p class="lead">Static Markdown addressability metadata. Common Mark Address (CMA) makes sections referenceable; it has no execution semantics.</p>
+<h2 id="addressability-no-execution" data-procedure-section="CAM-/-COMMONMARKXL-002" data-section-title="Addressability with no execution semantics">Addressability with no execution semantics <a class="anchor" href="#addressability-no-execution" aria-label="Permalink">§</a></h2>
+<p>Common Mark Address (CMA) landmarks may include <code>id</code>, <code>landmark</code>, <code>number</code>, <code>document_type</code>, <code>parent</code>, and <code>label</code>. They make Markdown and document sections addressable. CMA has no execution semantics. It does not execute procedures, branch routes, or replace PCR.</p>
+<h2 id="related-links" data-procedure-section="CAM-/-COMMONMARKXL-003" data-section-title="Related links">Related links <a class="anchor" href="#related-links" aria-label="Permalink">§</a></h2>
+<p><a href="./hadc-standard.html#cam-addressability">HADC Standard</a>, <a href="./pis.html">PIS</a>, <a href="./iterative-yaml.html">iDIY</a>, <a href="./pcr.html">PCR</a>, <a href="./mdp.html">MDP</a>.</p>
+<p><a href="https://github.com/eMachination/CommonMarkXL">CommonMarkXL - CMA</a>: Proposal for a CommonMark-compatible procedural Markdown standard and MarkdownXL profile for deterministic parsing and Iterative YAML export.</p>
+<h2 id="backlinks">Backlinks <a class="anchor" href="#backlinks" aria-label="Permalink">§</a></h2>
+<p><a href="./hadc-standard.html">HADC Standard</a>, <a href="./website-test-case.html">Website test case</a>.</p>
+      </article>
+      <section class="procedure-view" aria-label="Aligned procedural view">
+        <h1>Aligned Master Design Package</h1>
+        <p class="lead">Separate documents remain separate, but matching sections line up visually and procedurally. Playback walks the aligned stack and records ACP-style receipts.</p>
+        <div class="alignment-board" data-alignment-board></div>
+      </section>
+    </main>
+    <aside class="right-rail" aria-label="Appearance and wiki pages">
+      <section class="rail-panel"><h2>Appearance</h2><label><input data-appearance type="radio" name="width" value="standard" checked> Standard width</label><label><input data-appearance type="radio" name="width" value="wide"> Wide</label><label><input data-appearance type="radio" name="color" value="light" checked> Light</label><label><input data-appearance type="radio" name="color" value="sepia"> Sepia</label><label><input data-appearance type="radio" name="color" value="dark"> Dark</label></section>
+      <section class="rail-panel"><h2>Wiki pages</h2><nav class="wiki-page-list" data-wiki-page-list><a href="./hadc-standard.html">HADC Standard</a>
+<a href="./mdp.html">MDP</a>
+<a href="./cam-commonmarkxl.html">CommonMarkXL Addressability</a>
+<a href="./pcs.html">PCS</a>
+<a href="./evs.html">EVS</a>
+<a href="./cop.html">COP</a>
+<a href="./alr.html">ALR</a>
+<a href="./acp.html">ACP</a>
+<a href="./pcr.html">PCR</a>
+<a href="./pis.html">PIS</a>
+<a href="./iterative-yaml.html">Iterative DIY</a>
+<a href="./echo-lite-synapse-lite.html">Echo Lite / Synapse Lite</a>
+<a href="./prd.html">PRD</a>
+<a href="./srs.html">SRS</a>
+<a href="./hsg.html">HSG</a>
+<a href="./pbg.html">PBG</a>
+<a href="./htr.html">HTR</a>
+<a href="./rcr.html">RCR</a>
+<a href="./sts.html">STS</a>
+<a href="./acr.html">ACR</a>
+<a href="./ael.html">AEL</a>
+<a href="./epr.html">EPR</a>
+<a href="./wr.html">WR</a>
+<a href="./simple-example.html">Simple example</a>
+<a href="./website-test-case.html">Website test case</a></nav></section>
+      <section class="rail-panel"><h2>Session rules</h2><p>No AI is called. Playback is deterministic over the aligned article/procedure sections currently on screen.</p></section>
+      <section class="rail-panel"><h2>ACP receipts</h2><ul class="receipts-list" data-receipts-panel><li>No receipts yet.</li></ul></section>
+    </aside>
+  </div>
+  <footer class="footer">Static runtime. JavaScript unit tests only. Python is not part of the deployed website.</footer>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>

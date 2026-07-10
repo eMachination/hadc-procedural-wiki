@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-view="wiki" data-width="standard" data-color="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HADC Standard — HADC Procedural Wiki</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand" href="./hadc-standard.html"><strong>HADC Procedural Wiki</strong><span>HADC Standard</span></a>
+      <div class="playback-controls" aria-label="Playback controls">
+        <button data-action="play">Play</button>
+        <button data-action="pause">Pause</button>
+        <button data-action="step">Step</button>
+        <button data-action="reset">Reset</button>
+        <button data-action="export">ACP export</button>
+      </div>
+    </div>
+    <div class="session-status">
+      <span><strong>State:</strong> <span data-current-state>READY</span></span>
+      <span><strong>Active section:</strong> <span data-active-id>None</span></span>
+      <span><strong>Title:</strong> <span data-active-title>None</span></span>
+      <span><strong>Type:</strong> <span data-active-type>None</span></span>
+      <span><strong>Next:</strong> <span data-next-action>Ready</span></span>
+    </div>
+    <div class="gate-surface" data-gate-surface hidden>
+      <strong>Human gate: <span data-gate-id>None</span></strong>
+      <div class="gate-buttons" data-gate-buttons>
+        <button data-gate-outcome="PASS">PASS</button>
+        <button data-gate-outcome="FAIL">FAIL</button>
+        <button data-gate-outcome="BLOCKED">BLOCKED</button>
+        <button data-gate-outcome="DEFERRED">DEFERRED</button>
+        <button data-gate-outcome="CONDITIONAL_PASS">CONDITIONAL PASS</button>
+        <button data-gate-outcome="NEEDS_CLARIFICATION">NEEDS CLARIFICATION</button>
+      </div>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside class="left-rail" aria-label="Contents">
+      <section class="rail-panel"><h2>Contents</h2><nav><a href="#hadc-standard" style="padding-left:0px">HADC Standard</a><a href="#canonical-article" style="padding-left:8px">Canonical article page</a><a href="#corrected-architecture" style="padding-left:8px">Corrected v1.5 architecture</a><a href="#acceptance-equation" style="padding-left:8px">Acceptance equation</a><a href="#package-authority" style="padding-left:8px">Package authority</a><a href="#cam-addressability" style="padding-left:8px">Common Mark Address (CMA)</a><a href="#pcs-source-truth-protection" style="padding-left:8px">PCS source-truth protection</a><a href="#cop-alr-acp" style="padding-left:8px">COP + ALR = ACP</a><a href="#procedural-wiki-example" style="padding-left:8px">Procedural wiki example</a><a href="#execution-instruction-spine" style="padding-left:8px">Execution / instruction spine</a><a href="#simple-example-at-bottom" style="padding-left:8px">Simple example</a><a href="#website-test-case-link" style="padding-left:8px">Website test case</a><a href="#related-links" style="padding-left:8px">Related links</a></nav></section>
+      <section class="rail-panel"><h2>Document views</h2><button data-view-button="wiki" aria-pressed="true">Wiki view</button> <button data-view-button="procedure" aria-pressed="false">Procedure view</button></section>
+    </aside>
+    <main class="wiki-main" id="top">
+      <div class="article-tabs"><nav><button data-view-button="wiki" aria-pressed="true">Read</button><button data-view-button="procedure" aria-pressed="false">Procedure</button></nav><nav><a href="../index.html">Home</a><a href="./hadc-standard.html">Standard</a><a href="./website-test-case.html">Test case</a></nav></div>
+      <article class="wiki-article" data-page-slug="hadc-standard">
+
+<h1 id="hadc-standard" data-procedure-section="MDP-STANDARD-001" data-section-title="Human-Agent Design and Conformance (HADC) Standard">Human-Agent Design and Conformance (HADC) Standard <a class="anchor" href="#hadc-standard" aria-label="Permalink">§</a></h1>
+<p class="lead">The HADC Procedural Wiki presents the Human-Agent Design and Conformance (HADC) Standard as a readable wiki article and as an aligned procedural model.</p>
+<p><strong>Canonical page:</strong> this page is the canonical article for the local static site. The repository name stays <code>hadc-procedural-wiki</code>; the product name is <strong>HADC Procedural Wiki</strong>.</p>
+<h2 id="canonical-article" data-procedure-section="MDP-STANDARD-002" data-section-title="Canonical article page">Canonical article page <a class="anchor" href="#canonical-article" aria-label="Permalink">§</a></h2>
+<p>This article is the local source of orientation for the website. It links the core HADC package objects, shows the corrected acceptance rule, and anchors the simple example and the website test case.</p>
+<h2 id="corrected-architecture" data-procedure-section="PCR-STANDARD-001" data-section-title="Corrected v1.5 architecture">Corrected v1.5 architecture <a class="anchor" href="#corrected-architecture" aria-label="Permalink">§</a></h2>
+<pre><code>MDP approves.
+PCR routes.
+PIS packages instructions.
+Iterative DIY is the downstream procedural representation.
+Echo Lite packages AI-session context.
+ACP records.
+HSG stops.
+PBG reviews product.
+PCS protects source truth during controlled drafting.
+Final documentation is clean, locked, and validated without embedded PCS scaffolding.</code></pre>
+<p><a href="./mdp.html">MDP</a> is the approved plan. <a href="./pcr.html">PCR</a> is the route/check/stop/repair engine concept. <a href="./pis.html">PIS</a> packages bounded instruction slices. <a href="./iterative-yaml.html">iDIY</a> is the downstream procedural representation and companion project name. <a href="./echo-lite-synapse-lite.html">Echo Lite</a> packages AI-session context. <a href="./pcs.html">PCS</a> is not the route engine; it protects approved source-truth sections during controlled drafting.</p>
+<h2 id="acceptance-equation" data-procedure-section="SRS-ACCEPTANCE-001" data-section-title="Corrected acceptance equation">Corrected acceptance equation <a class="anchor" href="#acceptance-equation" aria-label="Permalink">§</a></h2>
+<pre><code>Accepted(work_item) =
+      conforms_to_MDP
+  AND followed_applicable_PCR
+  AND EVS_satisfied_by_EPR
+  AND required_HSG_satisfied_by_HTR
+  AND no_open_blocking_RCR
+  AND STS_transition_authorized
+  AND no_unresolved_PCS_drift_if_protected_source_applies</code></pre>
+<p>The corrected term is <code>followed_applicable_PCR</code>; source, tests, and wiki pages use PCR for route compliance.</p>
+<h2 id="package-authority" data-procedure-section="MDP-AUTHORITY-001" data-section-title="Package authority">Package authority <a class="anchor" href="#package-authority" aria-label="Permalink">§</a></h2>
+<table class="wiki-table"><thead><tr><th>Object</th><th>Authority</th><th>Local page</th></tr></thead><tbody>
+<tr><td>MDP</td><td>Approves the plan and acceptance basis.</td><td><a href="./mdp.html">MDP</a></td></tr>
+<tr><td>PCR</td><td>Routes atomic checks, stops, repairs, evidence, and states.</td><td><a href="./pcr.html">PCR</a></td></tr>
+<tr><td>PIS</td><td>Packages bounded instructions for a model or harness.</td><td><a href="./pis.html">PIS</a></td></tr>
+<tr><td>iDIY</td><td>Represents the downstream procedural companion project.</td><td><a href="./iterative-yaml.html">iDIY</a></td></tr>
+<tr><td>ACP</td><td>Records conformance outputs and logs.</td><td><a href="./acp.html">ACP</a></td></tr>
+<tr><td>HSG/PBG</td><td>Stops and reviews where human judgment is required.</td><td><a href="./hsg.html">HSG</a> / <a href="./pbg.html">PBG</a></td></tr>
+<tr><td>PCS</td><td>Protects source truth during controlled drafting.</td><td><a href="./pcs.html">PCS</a></td></tr>
+</tbody></table>
+<p>External companion projects: <a href="https://github.com/eMachination/CommonMarkXL">CommonMarkXL - CMA</a> and <a href="https://github.com/eMachination/iterative-diy">Iterative DIY - iDIY</a>.</p>
+<h2 id="cam-addressability" data-procedure-section="CAM-STANDARD-001" data-section-title="Common Mark Address (CMA)">Common Mark Address (CMA) <a class="anchor" href="#cam-addressability" aria-label="Permalink">§</a></h2>
+<p><a href="./cam-commonmarkxl.html">Common Mark Address (CMA)</a> makes Markdown sections addressable with static metadata such as <code>id</code>, <code>landmark</code>, <code>number</code>, <code>document_type</code>, <code>parent</code>, and <code>label</code>. CMA has no execution semantics and does not route, execute, or replace PCR.</p>
+<h2 id="pcs-source-truth-protection" data-procedure-section="PCS-STANDARD-001" data-section-title="PCS source-truth protection">PCS source-truth protection <a class="anchor" href="#pcs-source-truth-protection" aria-label="Permalink">§</a></h2>
+<p><a href="./pcs.html">PCS</a> is a working-phase scaffold used with <a href="./evs.html">EVS</a> to derive <a href="./cop.html">COP</a>. It protects approved source-truth sections during controlled drafting and fine-tuning. It is removed from final human-facing documentation and preserved only as historical engineering provenance.</p>
+<h2 id="cop-alr-acp" data-procedure-section="ACP-STANDARD-001" data-section-title="COP + ALR = ACP">COP + ALR = ACP <a class="anchor" href="#cop-alr-acp" aria-label="Permalink">§</a></h2>
+<p><a href="./acp.html">ACP</a> is not merely a pile of receipts. In this implementation, <strong>ACP = COP + ALR</strong>. <a href="./cop.html">COP</a> carries conformance outputs and acceptance status. <a href="./alr.html">ALR</a> carries the event ledger: <a href="./ael.html">AEL</a>, <a href="./epr.html">EPR</a>, <a href="./htr.html">HTR</a>, <a href="./rcr.html">RCR</a>, <a href="./sts.html">STS</a>, and <a href="./acr.html">ACR</a>.</p>
+<h2 id="procedural-wiki-example" data-procedure-section="PIS-STANDARD-001" data-section-title="Procedural wiki example">Procedural wiki example <a class="anchor" href="#procedural-wiki-example" aria-label="Permalink">§</a></h2>
+<p>The website is itself a small HADC package. The article view is clean documentation. The procedure view aligns separate documents. Playback highlights the active section, keeps the active section visible when browser JavaScript permits, stops at <a href="./hsg.html">HSG</a> and <a href="./pbg.html">PBG</a>, and records <a href="./htr.html">HTR</a> or <a href="./rcr.html">RCR</a> depending on gate outcome.</p>
+<p>The aligned map is an SRS-spine woven address grid. SRS is the continuous spine for real work addresses. If no SRS exists at an address, there is no work item there and nothing for ACP/ALR to record. PRD may be sparse, EVS may be sparse and usually appears early when proof rules are defined, HSG is sparse and conditional, and PBG is sparse, conditional, and product-readiness oriented. When HSG/PBG is not required at an SRS address, no HSG/PBG row is created for that cycle; the gate remains silent until it is required or recorded. ALR and ACP remain receipt/package layers for SRS-backed work addresses, but empty receipt-only containers are not active playback steps. ACP/ALR records exist only when there is actual SRS-backed work or event history to record. Supporting concepts are shown as concept notes and wiki pages, not as active MDP or playback rows. The active map follows SRS-backed work addresses. CMA, Iterative DIY (iDIY), Echo Lite, and AEL remain supporting/receipt layers and are not normal work rows. HSG and PBG can occur together, but they do not have to. In this example, address 1.4 demonstrates an HSG human stop gate, while address 1.5 demonstrates a later PBG product/readiness review. PBG still requires human examination, but it is product-focused review, not a duplicate of HSG. When HSG/PBG is not required at an SRS address, no HSG/PBG row is created for that cycle; the gate remains silent until it is required or recorded.</p>
+<h2 id="execution-instruction-spine" data-procedure-section="PIS-EXEC-STANDARD-001" data-section-title="Execution / instruction spine">Execution / instruction spine <a class="anchor" href="#execution-instruction-spine" aria-label="Permalink">§</a></h2>
+<p>The HADC Procedural Wiki uses two spines. SRS is the MDP/source-truth spine. PIS is the execution/instruction spine. PIS packages bounded instruction slices that reference approved source-truth addresses and applicable PCR controls. PIS does not redefine SRS. PIS does not replace PCR. PIS does not replace EVS. PIS does not create acceptance by itself.</p>
+<table class="wiki-table"><thead><tr><th>PIS ID</th><th>Instruction purpose</th><th>Source-truth references</th><th>PCR references</th></tr></thead><tbody>
+<tr><td>PIS-WIKI-001</td><td>Render and validate the canonical HADC Standard wiki article.</td><td>SRS-1.1, PRD-1.1, EVS-1.1</td><td>PCR-LINK-CHECK, PCR-ANCHOR-CHECK, PCR-ACCEPTANCE-CHECK</td></tr>
+<tr><td>PIS-WIKI-002</td><td>Add and validate concept pages, internal links, related links, and backlinks.</td><td>SRS-1.2, EVS-1.1</td><td>PCR-LINK-CHECK, PCR-ANCHOR-CHECK, PCR-ACCEPTANCE-CHECK</td></tr>
+<tr><td>PIS-WIKI-003</td><td>Render and validate the receipt/conformance explanation.</td><td>SRS-1.3, EVS-1.1</td><td>PCR-RECEIPT-EXPORT, PCR-ACCEPTANCE-CHECK</td></tr>
+<tr><td>PIS-HSG-004</td><td>Demonstrate HSG stop behavior and HTR creation.</td><td>SRS-1.4, HSG-1.4, EVS-1.1</td><td>PCR-GATE-STOP, PCR-PLAYBACK-STEP, PCR-FAIL-TO-RCR, PCR-REPLAY-REPAIR, PCR-ACCEPTANCE-CHECK</td></tr>
+<tr><td>PIS-PBG-005</td><td>Demonstrate PBG stop behavior and product HTR creation.</td><td>SRS-1.5, PBG-1.5, EVS-1.1</td><td>PCR-GATE-STOP, PCR-PLAYBACK-STEP, PCR-FAIL-TO-RCR, PCR-REPLAY-REPAIR, PCR-ACCEPTANCE-CHECK</td></tr>
+</tbody></table>
+<p>Generated output from a PIS instruction slice is not completion. PIS does not create acceptance by itself; acceptance still requires EVS-satisfied evidence, required HSG/PBG outcomes, no open blocking RCR, and STS-authorized transition.</p>
+<h2 id="simple-example-at-bottom" data-procedure-section="SIMPLE-BOTTOM-EXAMPLE" data-section-title="Simple example at the bottom of the specification">Simple example at the bottom of the specification <a class="anchor" href="#simple-example-at-bottom" aria-label="Permalink">§</a></h2>
+<table class="wiki-table"><thead><tr><th>Step</th><th>HADC meaning</th><th>Local article</th></tr></thead><tbody>
+<tr><td>1</td><td>MDP approves a readable procedural wiki.</td><td><a href="./mdp.html">MDP</a></td></tr>
+<tr><td>2</td><td>PCR routes the browser playback through checks, gates, repair, and state records.</td><td><a href="./pcr.html">PCR</a></td></tr>
+<tr><td>3</td><td>PIS packages bounded instructions for the session packet.</td><td><a href="./pis.html">PIS</a></td></tr>
+<tr><td>4</td><td>EVS/EPR prove link integrity, active-section visibility, and gate-control visibility.</td><td><a href="./evs.html">EVS</a> / <a href="./epr.html">EPR</a></td></tr>
+<tr><td>5</td><td>HSG/PBG stop until HTR exists; FAIL or BLOCKED opens RCR.</td><td><a href="./hsg.html">HSG</a> / <a href="./pbg.html">PBG</a> / <a href="./htr.html">HTR</a> / <a href="./rcr.html">RCR</a></td></tr>
+<tr><td>6</td><td>ACP exports COP plus ALR.</td><td><a href="./acp.html">ACP</a></td></tr>
+</tbody></table>
+<p>Open the fuller <a href="./simple-example.html">Simple example</a>.</p>
+<h2 id="website-test-case-link" data-procedure-section="PBG-STANDARD-001" data-section-title="Website test case">Website test case <a class="anchor" href="#website-test-case-link" aria-label="Permalink">§</a></h2>
+<p>The <a href="./website-test-case.html">Website test case</a> links back to this standard and to the aligned model. It is the local advanced test case for the procedural wiki.</p>
+
+<h2 id="related-links">Related links <a class="anchor" href="#related-links" aria-label="Permalink">§</a></h2>
+<p><a href="./mdp.html">MDP</a>, <a href="./cam-commonmarkxl.html">Common Mark Address (CMA)</a>, <a href="./pcs.html">PCS</a>, <a href="./evs.html">EVS</a>, <a href="./cop.html">COP</a>, <a href="./alr.html">ALR</a>, <a href="./acp.html">ACP</a>, <a href="./pcr.html">PCR</a>, <a href="./pis.html">PIS</a>, <a href="./iterative-yaml.html">iDIY</a>, <a href="./echo-lite-synapse-lite.html">Echo Lite</a>, <a href="./prd.html">PRD</a>, <a href="./srs.html">SRS</a>, <a href="./hsg.html">HSG</a>, <a href="./pbg.html">PBG</a>, <a href="./htr.html">HTR</a>, <a href="./rcr.html">RCR</a>, <a href="./sts.html">STS</a>, <a href="./acr.html">ACR</a>, <a href="./ael.html">AEL</a>, <a href="./epr.html">EPR</a>, <a href="./wr.html">WR</a>, <a href="./simple-example.html">Simple example</a>, <a href="./website-test-case.html">Website test case</a>.</p>
+<p>External companion projects: <a href="https://github.com/eMachination/CommonMarkXL">CommonMarkXL - CMA</a> and <a href="https://github.com/eMachination/iterative-diy">Iterative DIY - iDIY</a>.</p>
+<h2 id="backlinks">Backlinks <a class="anchor" href="#backlinks" aria-label="Permalink">§</a></h2>
+<p><a href="./hadc-standard.html">HADC Standard</a>.</p>
+
+      </article>
+      <section class="procedure-view" aria-label="Aligned procedural view">
+        <h1>Aligned Master Design Package</h1>
+        <p class="lead">Separate documents remain separate, but matching sections line up visually and procedurally. Playback walks the aligned stack and records ACP-style receipts.</p>
+        <div class="alignment-board" data-alignment-board></div>
+      </section>
+    </main>
+    <aside class="right-rail" aria-label="Appearance and wiki pages">
+      <section class="rail-panel"><h2>Appearance</h2><label><input data-appearance type="radio" name="width" value="standard" checked> Standard width</label><label><input data-appearance type="radio" name="width" value="wide"> Wide</label><label><input data-appearance type="radio" name="color" value="light" checked> Light</label><label><input data-appearance type="radio" name="color" value="sepia"> Sepia</label><label><input data-appearance type="radio" name="color" value="dark"> Dark</label></section>
+      <section class="rail-panel"><h2>Wiki pages</h2><nav class="wiki-page-list" data-wiki-page-list><a href="./hadc-standard.html">HADC Standard</a>
+<a href="./mdp.html">MDP</a>
+<a href="./cam-commonmarkxl.html">CommonMarkXL Addressability</a>
+<a href="./pcs.html">PCS</a>
+<a href="./evs.html">EVS</a>
+<a href="./cop.html">COP</a>
+<a href="./alr.html">ALR</a>
+<a href="./acp.html">ACP</a>
+<a href="./pcr.html">PCR</a>
+<a href="./pis.html">PIS</a>
+<a href="./iterative-yaml.html">Iterative DIY</a>
+<a href="./echo-lite-synapse-lite.html">Echo Lite / Synapse Lite</a>
+<a href="./prd.html">PRD</a>
+<a href="./srs.html">SRS</a>
+<a href="./hsg.html">HSG</a>
+<a href="./pbg.html">PBG</a>
+<a href="./htr.html">HTR</a>
+<a href="./rcr.html">RCR</a>
+<a href="./sts.html">STS</a>
+<a href="./acr.html">ACR</a>
+<a href="./ael.html">AEL</a>
+<a href="./epr.html">EPR</a>
+<a href="./wr.html">WR</a>
+<a href="./simple-example.html">Simple example</a>
+<a href="./website-test-case.html">Website test case</a></nav></section>
+      <section class="rail-panel"><h2>Session rules</h2><p>No AI is called. Playback is deterministic over the aligned article/procedure sections currently on screen.</p></section>
+      <section class="rail-panel"><h2>ACP receipts</h2><ul class="receipts-list" data-receipts-panel><li>No receipts yet.</li></ul></section>
+    </aside>
+  </div>
+  <footer class="footer">Static runtime. JavaScript unit tests only. Python is not part of the deployed website.</footer>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>
