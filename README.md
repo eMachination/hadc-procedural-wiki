@@ -1,5 +1,7 @@
 # HADC Procedural Wiki
 
+![HADC Procedural Wiki banner showing ledger lines progressing through complete, executing, and pending states](assets/images/hadc-procedural-wiki-banner.png)
+
 Final static skeleton for the **Human-Agent Design and Conformance (HADC)** procedural wiki.
 
 `hadc-procedural-wiki` is a static HADC wiki and deterministic playback simulator. It presents the HADC Standard as a linked documentation site and lets the same material switch into an aligned procedural Master Design Package view.
